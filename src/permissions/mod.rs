@@ -1,0 +1,23 @@
+pub mod mode;
+pub mod rules;
+pub mod evaluator;
+pub mod classifier;
+pub mod bash_classifier;
+pub mod shell_rules;
+pub mod denial_tracking;
+pub mod filesystem;
+pub mod prompt;
+pub mod audit;
+pub mod explainer;
+pub mod setup;
+
+pub use mode::PermissionMode;
+pub use rules::{PermissionRule, RuleBehavior, RuleSource, PermissionRuleSet, ExtendedPermissionRule, RuleAction, RuleScope};
+pub use evaluator::{PermissionDecision, PermissionContext};
+pub use bash_classifier::{BashClassifier, RiskLevel, ClassificationResult};
+pub use denial_tracking::DenialTracker;
+pub use filesystem::FilesystemPermissions;
+pub use prompt::{PermissionPrompt, PromptRiskLevel, PermissionResponse};
+pub use audit::{AuditLog, AuditEntry};
+pub use explainer::PermissionExplainer;
+pub use setup::PermissionSetup;

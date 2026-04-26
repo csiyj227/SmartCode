@@ -1,0 +1,115 @@
+[package]
+name = "smart-code"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "An AI-powered coding assistant CLI built in Rust — multi-LLM, plugin system, TUI interface"
+license = "MIT"
+repository = "https://github.com/anthropics/smart-code"
+homepage = "https://github.com/anthropics/smart-code"
+documentation = "https://docs.rs/smart-code"
+readme = "README.md"
+keywords = ["ai", "cli", "coding-assistant", "llm", "tui"]
+categories = ["command-line-utilities", "development-tools"]
+authors = ["SmartCode Contributors"]
+exclude = [
+    ".github/",
+    "tests/fixtures/",
+    "*.md",
+    "!README.md",
+]
+
+[[bin]]
+name = "smart-code"
+path = "src/main.rs"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+tokio-stream = "0.1"
+tokio-util = "0.7"
+futures = "0.3"
+pin-project-lite = "0.2"
+async-trait = "0.1"
+
+# HTTP & API
+reqwest = { version = "0.12", features = ["json", "stream", "gzip"] }
+reqwest-eventsource = "0.6"
+bytes = "1"
+tokio-tungstenite = { version = "0.24", features = ["native-tls"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# Terminal UI
+ratatui = "0.29"
+crossterm = { version = "0.28", features = ["event-stream"] }
+
+# File operations
+glob = "0.3"
+ignore = "0.4"
+
+# Error handling
+anyhow = "1"
+thiserror = "1"
+
+# Logging / Tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-appender = "0.2"
+
+# Markdown
+pulldown-cmark = "0.12"
+
+# Syntax highlighting
+syntect = { version = "5", default-features = false, features = ["default-syntaxes", "default-themes", "regex-onig"] }
+
+# Crypto
+sha2 = "0.10"
+
+# Token counting
+tiktoken-rs = "0.9"
+
+# Regex
+regex = "1"
+
+# Utilities
+base64 = "0.22"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "5"
+
+[dev-dependencies]
+tempfile = "3"
+criterion = { version = "0.5", features = ["html_reports"] }
+
+[[bench]]
+name = "token_throughput"
+harness = false
+
+[[bench]]
+name = "message_pipeline"
+harness = false
+
+[[bench]]
+name = "file_read_perf"
+harness = false
+
+[[bench]]
+name = "swarm_scheduling"
+harness = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+codegen-units = 1
+
+[profile.dev]
+opt-level = 0
+debug = true
